@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<title>TimeMirror</title>
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+		<header class="topbar">
+			<div class="brand">TimeMirror</div>
+			<div class="controls">
+				<button id="prevDay" aria-label="Previous day">◀</button>
+				<div id="currentDate" class="date">Today</div>
+				<button id="nextDay" aria-label="Next day">▶</button>
+			</div>
+			<div class="actions">
+						<button id="downloadCsv">Export CSV</button>
+						<button id="analyticsBtn">Analytics</button>
+						<button id="authBtn">Sign in</button>
+			</div>
+		</header>
+
+		<main class="container">
+				<section class="day-view" id="dayView">
+					<div class="timeline" id="timeline">
+						<!-- Hours and events rendered by JS -->
+					</div>
+				</section>
+
+				<section class="analytics-view hidden" id="analyticsView">
+					<div class="analytics-top">
+						<button id="backToDay">← Back</button>
+						<h2>Analytics — Week overview</h2>
+						<button id="shareAnalytics" class="share-btn">Share Analytics</button>
+					</div>
+					<div class="summary-cards" id="summaryCards">
+						<!-- cards injected by JS -->
+					</div>
+							<div class="log-cube card" id="logCube">
+								<h4>Exact log — selected day</h4>
+								<div id="logList" class="log-list">
+									<!-- events list injected by JS -->
+								</div>
+							</div>
+					<div class="charts">
+						<div class="chart card">
+										<h3>Category breakdown (day)</h3>
+										<canvas id="dayPieChart" width="300" height="200"></canvas>
+										<div id="dayPieLegend" class="legend"></div>
+						</div>
+									<div class="chart card">
+										<h3>Category breakdown (week)</h3>
+										<canvas id="pieChart" width="300" height="200"></canvas>
+										<div id="pieLegend" class="legend"></div>
+									</div>
+						<div class="chart card">
+							<h3>Productivity score (last 7 days)</h3>
+							<canvas id="barChart" width="300" height="160"></canvas>
+						</div>
+					</div>
+					<div class="heatmap card">
+						<h3>Hourly activity (week)</h3>
+						<canvas id="heatmap" width="600" height="120"></canvas>
+					</div>
+
+					<div class="reflection card">
+						<h3>Daily Reflection</h3>
+						<div id="autoSummary" class="auto-summary"></div>
+						<textarea id="userReflection" placeholder="Write your reflection here..."></textarea>
+						<div class="modal-actions"><button id="saveReflection">Save Reflection</button></div>
+					</div>
+				</section>
+		</main>
+
+		<!-- Event Modal -->
+		<div class="modal" id="eventModal" aria-hidden="true">
+			<div class="modal-content">
+				<h3 id="modalTitle">New Event</h3>
+				<form id="eventForm">
+					<label>Title<input type="text" id="evtTitle" required></label>
+					<label>Category
+						<select id="evtCategory">
+							<option>Work</option>
+							<option>Study</option>
+							<option>Rest</option>
+							<option>Exercise</option>
+							<option>Social</option>
+							<option>Entertainment</option>
+							<option>Sleep</option>
+							<option>Other</option>
+						</select>
+					</label>
+					<label>Start <input type="time" id="evtStart" required></label>
+					<label>End <input type="time" id="evtEnd" required></label>
+					<label>Productivity (1-5)
+						<input type="number" id="evtRating" min="1" max="5" value="3">
+					</label>
+					<label>Notes<textarea id="evtNotes"></textarea></label>
+					<div class="modal-actions">
+						<button type="submit" id="saveEvent">Save</button>
+						<button type="button" id="deleteEvent" class="danger">Delete</button>
+						<button type="button" id="cancelEvent">Cancel</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Auth Modal -->
+		<div class="modal" id="authModal" aria-hidden="true">
+			<div class="modal-content">
+				<h3 id="authTitle">Sign in / Sign up</h3>
+				<form id="authForm">
+					<label>Email<input type="email" id="authEmail" required></label>
+					<label>Password<input type="password" id="authPassword" required></label>
+					<div class="modal-actions">
+						<button type="button" id="signInBtn">Sign in</button>
+						<button type="button" id="signUpBtn">Sign up</button>
+						<button type="button" id="cancelAuth">Cancel</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<footer class="footer">Mobile-first day reflection — events show exact time and gaps like Google Calendar</footer>
+
+		<script src="app.js" defer></script>
+	</body>
+</html>
